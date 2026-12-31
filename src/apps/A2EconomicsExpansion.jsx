@@ -78,6 +78,28 @@ const SCENARIOS = [
         factsSource: "Britannica. (2026). India. https://www.britannica.com/facts/India",
         economy:
           "A very large, fast-growing economy with a domestic market of over 1.4 billion people. Still mostly rural (66%), with lower life expectancy than European markets and a currency (the rupee) outside the euro area.",
+        econIndicators: [
+            [
+              "Gross domestic product (GDP)",
+              "Strong, steady growth: about $4 trillion in 2025 (current prices), forecast to reach about $6.8 trillion by 2031.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Inflation rate",
+              "Historically high (peaks of about 13%). Fell from about 6.7% in 2022 to about 2% in 2025; forecast to settle at about 4% a year to 2031.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Unemployment rate",
+              "Stable at about 7.5-7.7% for decades, peaked at about 7.9% in 2020, then fell sharply to about 4.2% in 2023-2025.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Consumer confidence (Current Situation Index)",
+              "Rose strongly from about 53 points in 2021 to about 95 points in 2024-2026: consumers feel much more positive.",
+              "(Trading Economics, 2026)"
+            ]
+          ],
         news: [
           {
             headline: "RBI proposes new cybersecurity norms for payment operators",
@@ -137,6 +159,28 @@ const SCENARIOS = [
         factsSource: "Britannica. (2026). Cyprus. https://www.britannica.com/facts/Cyprus",
         economy:
           "A small, high-income EU economy of about 1.5 million people using the euro. Compact and urbanised, with high life expectancy and direct access to the EU single market.",
+        econIndicators: [
+            [
+              "Gross domestic product (GDP)",
+              "A small economy, but growing: about $41 billion in 2025 (current prices), forecast to reach about $58 billion by 2031.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Inflation rate",
+              "Peaked at about 8% in 2022, fell to below 1% in 2025; forecast at about 2% a year to 2031.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Unemployment rate",
+              "Peaked at about 16% in 2013-2014 after the financial crisis; has fallen steadily to about 5% in 2024-2025.",
+              "(Statista, 2026)"
+            ],
+            [
+              "Consumer confidence",
+              "Negative throughout (more pessimists than optimists). Lowest at about -35 in 2022, improved to about -10 in late 2025, then dropped to about -28 in early 2026.",
+              "(Trading Economics, 2026)"
+            ]
+          ],
         news: [
           {
             headline: "Red flags raised over state cyber security policy",
@@ -233,6 +277,28 @@ const SCENARIOS = [
         factsSource: "Britannica. (2025). Greece. https://www.britannica.com/facts/Greece",
         economy:
           "A mid-sized euro-area economy of about 9.4 million people, heavily urbanised (81%) with high literacy and life expectancy. It is investing heavily in construction and infrastructure projects.",
+        econIndicators: [
+            [
+              "Gross domestic product (GDP)",
+              "Recovered from about $195 billion in 2020 to about $243 billion in 2024.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Unemployment rate",
+              "Still high but falling: from about 20% in 2020 to about 8.5% in 2025.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Consumer confidence",
+              "Very negative: between about -24 and -57 points since 2020; about -42 in late 2025.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Inflation rate",
+              "Below zero in 2020-2021, peaked at about 12% in mid-2022, then fell to about 2-3% in 2024-2025.",
+              "(Trading Economics, 2025)"
+            ]
+          ],
         news: [
           {
             headline: "Greek construction companies fear staff shortages",
@@ -293,6 +359,28 @@ const SCENARIOS = [
         factsSource: "Britannica. (2025). Romania. https://www.britannica.com/facts/Romania",
         economy:
           "A larger EU economy of about 19 million people using the leu, not the euro. More evenly split between urban and rural (52/48) with lower life expectancy than Greece, but rapid construction growth.",
+        econIndicators: [
+            [
+              "Gross domestic product (GDP)",
+              "Grew from about $252 billion in 2020 to about $350 billion in 2024.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Unemployment rate",
+              "Low and fairly stable: peaked at about 6.7% in 2020, mostly between 5.2% and 6% since; about 5.7% in late 2025.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Consumer confidence",
+              "Negative, but less so than Greece: best at about -8 in 2021, worst at about -33 in 2022, about -15 in late 2025.",
+              "(Trading Economics, 2025)"
+            ],
+            [
+              "Inflation rate",
+              "Peaked at about 16.5% in late 2022, then fell to about 5-5.5% in 2024-2025, still higher than most of the EU.",
+              "(Trading Economics, 2025)"
+            ]
+          ],
         news: [
           {
             headline: "Construction projects up 20% in 2022",
@@ -524,7 +612,7 @@ You will be given:
 
 WHAT EACH PARAGRAPH MUST DO
 Paragraph 1 - Introduction (aim ~80-100 words): describe the company (what it does, products/services); state the reason the two countries are being examined / the purpose of the report; give the recommendation (which country); give a short roadmap of what the report will cover.
-Paragraph 2 - Main body (aim ~180-220 words): analyse the industry / news items for the countries; discuss TWO economic indicators drawn from the country facts (e.g. population, area, currency, urban/rural split, life expectancy, literacy, government type); discuss ONE investment incentive; discuss TWO World Bank Enterprise Survey indicators from the list the source gives (e.g. Corruption, Innovation & Technology, Infrastructure).
+Paragraph 2 - Main body (aim ~180-220 words): analyse the industry / news items for the countries; discuss TWO economic indicators from the Economic indicators list given for each country (GDP, inflation rate, unemployment rate, consumer confidence); approximate figures that match the trend are acceptable; discuss ONE investment incentive; discuss TWO World Bank Enterprise Survey indicators from the list the source gives (e.g. Corruption, Innovation & Technology, Infrastructure).
 Paragraph 3 - Conclusion (aim ~60-80 words): reiterate the recommendation; discuss the future of the business in the chosen country.
 
 GRADING - 100 POINTS TOTAL
@@ -690,6 +778,7 @@ function apaRows(scenario) {
   const rows = [["The company", scenario.company.citations]];
   scenario.countries.forEach(c => {
     rows.push([`${c.name} — country facts`, [factsCitation(c.factsSource)]]);
+    rows.push([`${c.name} — economic indicators`, [...new Set(c.econIndicators.map(([, , cit]) => cit))]]);
     rows.push([`${c.name} — industry / news`, c.news.map(n => n.citation)]);
     rows.push([`${c.name} — investment incentive`, [c.incentive.citation]]);
     rows.push([`${c.name} — World Bank indicators`, [c.worldBank.citation]]);
@@ -708,6 +797,9 @@ function serializeCountry(c) {
   return `### COUNTRY: ${c.name}
 Country facts (source: ${c.factsSource}):
 ${facts}
+
+Economic indicators (approximate, read from the charts in the source file):
+${c.econIndicators.map(([k, v, cit]) => `  - ${k}: ${v} Citation: ${cit}`).join("\n")}
 
 Industry / news items:
 ${news}
@@ -1165,18 +1257,18 @@ function CountryTab({ country, company }) {
       ))}
 
       <Collapsible title="Economic indicators">
-        <div className="a2-body-text">{country.economy}</div>
-        <div style={{ ...kickerStyle, marginTop: 10 }}>Figures to quote</div>
-        <div style={{ display: "grid", gap: 4 }}>
-          {country.facts
-            .filter(([k]) => /population|area|currency|urban|life expectancy|literacy/i.test(k))
-            .map(([k, v], i) => (
-              <div key={i} style={{ fontSize: 13, color: "#2A2520", lineHeight: 1.5 }}>
-                <strong style={{ color: "#1F1B16" }}>{k}:</strong> {v}
-              </div>
-            ))}
+        <div className="a2-body-text">
+          Four economic indicators for {country.name}, read from the charts in the country information file.
+          Figures are approximate: check the charts in the reference files before you quote an exact number.
         </div>
-        <div style={{ marginTop: 8 }}><SourceLinks value={country.factsSource} /></div>
+        <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
+          {country.econIndicators.map(([name, summary, citation], i) => (
+            <div key={i} style={{ fontSize: 13, color: "#2A2520", lineHeight: 1.5 }}>
+              <strong style={{ color: "#1F1B16" }}>{name}:</strong> {summary}
+              <div style={{ fontSize: 12, color: "#2D5043", fontWeight: 600 }}>Cite as: {citation}</div>
+            </div>
+          ))}
+        </div>
       </Collapsible>
 
       <Collapsible title="Investment incentives">
