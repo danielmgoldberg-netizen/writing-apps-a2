@@ -1269,17 +1269,6 @@ function CountryTab({ country, company }) {
             </div>
           ))}
         </div>
-        <div style={{ ...kickerStyle, marginTop: 12 }}>Country facts you can also use as indicators</div>
-        <div style={{ display: "grid", gap: 4 }}>
-          {country.facts
-            .filter(([k]) => /population|area|currency|urban|life expectancy|literacy|government/i.test(k))
-            .map(([k, v], i) => (
-              <div key={i} style={{ fontSize: 13, color: "#2A2520", lineHeight: 1.5 }}>
-                <strong style={{ color: "#1F1B16" }}>{k}:</strong> {v}
-              </div>
-            ))}
-        </div>
-        <div style={{ marginTop: 8 }}><SourceLinks value={country.factsSource} /></div>
       </Collapsible>
 
       <Collapsible title="Investment incentives">
