@@ -612,7 +612,7 @@ You will be given:
 
 WHAT EACH PARAGRAPH MUST DO
 Paragraph 1 - Introduction (aim ~80-100 words): describe the company (what it does, products/services); state the reason the two countries are being examined / the purpose of the report; give the recommendation (which country); give a short roadmap of what the report will cover.
-Paragraph 2 - Main body (aim ~180-220 words): analyse the industry / news items for the countries; discuss TWO economic indicators from the Economic indicators list given for each country (GDP, inflation rate, unemployment rate, consumer confidence); approximate figures that match the trend are acceptable; discuss ONE investment incentive; discuss TWO World Bank Enterprise Survey indicators from the list the source gives (e.g. Corruption, Innovation & Technology, Infrastructure).
+Paragraph 2 - Main body (aim ~180-220 words): analyse the industry / news items for the countries; discuss TWO economic indicators; accept EITHER the economic indicators given for each country (GDP, inflation rate, unemployment rate, consumer confidence; approximate figures that match the trend are acceptable) OR figures from the country facts (e.g. population, area, currency, urban/rural split, life expectancy, literacy, government type); discuss ONE investment incentive; discuss TWO World Bank Enterprise Survey indicators from the list the source gives (e.g. Corruption, Innovation & Technology, Infrastructure).
 Paragraph 3 - Conclusion (aim ~60-80 words): reiterate the recommendation; discuss the future of the business in the chosen country.
 
 GRADING - 100 POINTS TOTAL
@@ -1269,6 +1269,17 @@ function CountryTab({ country, company }) {
             </div>
           ))}
         </div>
+        <div style={{ ...kickerStyle, marginTop: 12 }}>Country facts you can also use as indicators</div>
+        <div style={{ display: "grid", gap: 4 }}>
+          {country.facts
+            .filter(([k]) => /population|area|currency|urban|life expectancy|literacy|government/i.test(k))
+            .map(([k, v], i) => (
+              <div key={i} style={{ fontSize: 13, color: "#2A2520", lineHeight: 1.5 }}>
+                <strong style={{ color: "#1F1B16" }}>{k}:</strong> {v}
+              </div>
+            ))}
+        </div>
+        <div style={{ marginTop: 8 }}><SourceLinks value={country.factsSource} /></div>
       </Collapsible>
 
       <Collapsible title="Investment incentives">
